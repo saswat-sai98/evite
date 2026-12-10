@@ -1,4 +1,3 @@
-window.CARDS = window.CARDS || {};
 
 window.CARDS.mangalkrutya = `
 <div class="card-frame">
@@ -17,12 +16,12 @@ window.CARDS.mangalkrutya = `
 
     <div class="event-meta light reveal">
       <p class="meta-date">Wednesday, 27 January 2027</p>
-      <p class="meta-time">9:00 AM onwards <em>(Tentative)</em></p>
+      <p class="meta-time">9:00 AM onwards <em></em></p>
       <p class="meta-loc">Muniguda, Odisha</p>
-      <p class="meta-venue">[Venue Name Placeholder]</p>
+      
     </div>
 
-    <a href="https://maps.google.com/?q=Muniguda,Odisha" target="_blank" rel="noopener" class="map-pill light reveal">
+    <a href="https://maps.app.goo.gl/m3d9HSi5q1xvJTaM6" target="_blank" rel="noopener" class="map-pill light reveal">
       📍 View Location
     </a>
   </div>
