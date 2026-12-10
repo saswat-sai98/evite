@@ -593,6 +593,7 @@ body.locked .card-deck { overflow-y: hidden; }
 
 .polaroid-photo.placeholder-2 { background: linear-gradient(135deg, #7c5228, #3d2410); }
 .polaroid-photo.placeholder-3 { background: linear-gradient(135deg, #274a4d, #122628); }
+.polaroid-photo.placeholder-4 { background: linear-gradient(135deg, #3e274d, #220d1f); }
 
 .polaroid-photo img {
   position: absolute;
