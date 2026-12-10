@@ -2,7 +2,7 @@ window.CARDS = window.CARDS || {};
 
 window.CARDS.haldi = `
 <div class="card-frame">
-  <img src="assets/images/haldi-mehendi.jpg" alt="" class="card-art" loading="lazy" />
+  <img src="assets/images/mehendi.jpg" alt="" class="card-art" loading="lazy" />
 
   <!-- Adjustable Marigold Petals + Holi Yellow Powder -->
   <div class="petal-layer" data-petals="marigold" data-intensity="24" data-enabled="true" aria-hidden="true"></div>
