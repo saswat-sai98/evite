@@ -15,11 +15,11 @@ window.CARDS.baraat = `
     <div class="event-meta dark reveal">
       <p class="meta-date">Thursday, 28 January 2027</p>
       <p class="meta-time">6:00 PM onwards</p>
-      <p class="meta-loc">M.Rampur, Odisha</p>
-      <p class="meta-venue">[Venue Name Placeholder]</p>
+      <p class="meta-loc">M.Rampur</p>
+      <p class="meta-venue">Kalahandi, India</p>
     </div>
 
-    <a href="https://maps.google.com/?q=M.Rampur,Odisha" target="_blank" rel="noopener" class="map-pill dark reveal">
+    <a href="https://maps.app.goo.gl/wvJ9BAeEwEjC9HaZ8" target="_blank" rel="noopener" class="map-pill dark reveal">
       📍 View Location
     </a>
   </div>
