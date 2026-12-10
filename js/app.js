@@ -252,34 +252,35 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     // Draw high-shine glittery silver foil inside the heart
+    // Draw high-shine glittery apricot foil inside the heart
     ctx.save();
     drawHeartPath(ctx);
     ctx.clip();
 
     const grad = ctx.createLinearGradient(0, 0, w, h);
-    grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(0.22, '#d1d5db');
-    grad.addColorStop(0.48, '#f8fafc');
-    grad.addColorStop(0.75, '#9ca3af');
-    grad.addColorStop(1, '#e5e7eb');
+    grad.addColorStop(0, '#fff2e6');
+    grad.addColorStop(0.25, '#f9c293');
+    grad.addColorStop(0.5, '#fde0c4');
+    grad.addColorStop(0.78, '#e8925a');
+    grad.addColorStop(1, '#f7b988');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, w, h);
 
-    // Dense silver & white glitter specks
+    // Dense apricot, champagne & white glitter specks
     for (let i = 0; i < 650; i++) {
       const r = Math.random();
-      ctx.fillStyle = r > 0.6
-        ? 'rgba(255, 255, 255, 0.95)'
+      ctx.fillStyle = r > 0.62
+        ? 'rgba(255, 255, 255, 0.92)'
         : r > 0.3
-          ? 'rgba(203, 213, 225, 0.85)'
-          : 'rgba(100, 116, 139, 0.6)';
+          ? 'rgba(255, 224, 178, 0.88)'
+          : 'rgba(224, 122, 68, 0.65)';
       ctx.beginPath();
       ctx.arc(Math.random() * w, Math.random() * h, Math.random() * 1.9 + 0.4, 0, Math.PI * 2);
       ctx.fill();
     }
 
     // Crisp 4-point star glints
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+    ctx.fillStyle = 'rgba(255, 250, 240, 0.95)';
     for (let i = 0; i < 18; i++) {
       const sx = Math.random() * w;
       const sy = Math.random() * h;
@@ -592,6 +593,29 @@ document.addEventListener('DOMContentLoaded', async () => {
       } finally {
         rsvpSubmitBtn.disabled = false;
         rsvpSubmitBtn.textContent = 'Confirm Attendance';
+      }
+    });
+  }
+
+  /* 14. LAST CARD: TRAVEL & CONTACT DRAWER (TAP SUPPORT FOR MOBILE) */
+  const travelWrap = document.getElementById('travel-drawer-wrap');
+  const travelTrigger = document.getElementById('travel-trigger');
+  const travelClose = document.getElementById('travel-close');
+
+  if (travelWrap && travelTrigger) {
+    travelTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      travelWrap.classList.toggle('open');
+    });
+    if (travelClose) {
+      travelClose.addEventListener('click', (e) => {
+        e.stopPropagation();
+        travelWrap.classList.remove('open');
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (!travelWrap.contains(e.target)) {
+        travelWrap.classList.remove('open');
       }
     });
   }
