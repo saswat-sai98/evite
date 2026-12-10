@@ -19,7 +19,7 @@ window.CARDS.baraat = `
       <p class="meta-venue">Kalahandi, India</p>
     </div>
 
-    <a href="https://maps.app.goo.gl/wvJ9BAeEwEjC9HaZ8" target="_blank" rel="noopener" class="map-pill dark reveal">
+    <a href="https://maps.app.goo.gl/3Ho2GEML1WWt1jhDA?g_st=aw" target="_blank" rel="noopener" class="map-pill dark reveal">
       📍 View Location
     </a>
   </div>
