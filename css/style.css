@@ -458,7 +458,8 @@ body.locked .card-deck { overflow-y: hidden; }
    =========================== */
 /* Midnight sky background behind reception.png */
 .reception-frame {
-  background: radial-gradient(circle at 50% 45%, #101b37 0%, #0b1229 55%, #02040b 100%);
+  /*background: radial-gradient(circle at 50% 45%, #101b37 0%, #0b1229 55%, #02040b 100%);*/
+  background: linear-gradient(180deg, #101218 0%, #2b1e24 45%, #6e3722 80%, #b5652d 100%);
 }
 
 /* Expand reception.png outward to open up more space in the middle */
@@ -1052,8 +1053,8 @@ body.locked .card-deck { overflow-y: hidden; }
 
 /* DontClickMe for "Scratch to reveal" & "Date Revealed!" */
 .scratch-hint {
-  font-family: 'DontClickMe', cursive;
-  font-size: 1.25rem;
+  font-family: 'Cinzel', cursive;
+  font-size: .90rem;
   letter-spacing: 0.04em;
   text-transform: none;
   color: var(--gold);
@@ -1135,7 +1136,7 @@ body.locked .card-deck { overflow-y: hidden; }
 }
 
 .card-slide.in-view .banana-asset {
-  opacity: 0.9;
+  opacity: 1;
   transform: translate(0, 0) scale(1);
   animation: gentleSway 5s ease-in-out 1.1s infinite;
 }
@@ -1340,7 +1341,6 @@ body.locked .card-deck { overflow-y: hidden; }
   cursor: pointer;
 }
 
-
 /* Reception: Crisp moonlight white + dark midnight pill so it clears the gold stars */
 .reception-layout .event-tag {
   color: #ffffff;
@@ -1380,4 +1380,267 @@ body.locked .card-deck { overflow-y: hidden; }
 .reception-frame::after,
 [data-card="last"] .card-frame::after {
   display: none;
+}
+
+
+/* ===========================
+   LAST CARD: SWAN THEME BLEND + SIGN-OFF
+   =========================== */
+.swan-art {
+  /* Warms the cool grey mist into vintage champagne to match your theme */
+  filter: sepia(18%) saturate(112%) contrast(104%);
+}
+
+/* Subtle heirloom gold inner frame */
+.last-frame::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(180, 140, 72, 0.45);
+  border-radius: 12px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.last-layout {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10vh 28px 26px;
+}
+
+.signoff-line {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: #4a352c;
+  margin-bottom: 6px;
+}
+
+.signoff-names {
+  font-family: 'Brightwall', 'Great Vibes', cursive;
+  font-size: 2.1rem;
+  font-weight: 400;
+  color: #5b1824;
+  line-height: 1.2;
+}
+
+.last-footer {
+  background: transparent;
+  backdrop-filter: none;
+  padding: 0;
+}
+
+.top-btn {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(91, 24, 36, 0.45);
+  background: rgba(251, 246, 236, 0.72);
+  backdrop-filter: blur(4px);
+  color: #4f121d;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ===========================
+   RIGHT-EDGE TRAVEL & CONTACT GLASS DRAWER
+   =========================== */
+.travel-drawer-wrap {
+  position: absolute;
+  top: 42%;
+  right: 12px;
+  transform: translateY(-50%);
+  z-index: 30;
+}
+
+.travel-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap; /* Prevents text from wrapping or clipping */
+  padding: 12px 8px;
+  border-radius: 10px 0 0 10px;
+  border: 1px solid rgba(232, 199, 123, 0.55);
+  border-right: none;
+  background: rgba(79, 18, 29, 0.88);
+  backdrop-filter: blur(6px);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transform: none;
+  box-shadow: -4px 4px 14px rgba(0, 0, 0, 0.18);
+}
+
+.travel-glass-panel {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(115%, -50%);
+  width: min(82vw, 310px);
+  max-height: 75vh;
+  border-radius: 16px;
+  background: rgba(25, 32, 46, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(232, 199, 123, 0.45);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+  color: #fdfaf3;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  overflow: hidden;
+  z-index: 35;
+}
+
+.travel-drawer-wrap:hover .travel-glass-panel,
+.travel-drawer-wrap.open .travel-glass-panel {
+  transform: translate(0, -50%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.travel-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(232, 199, 123, 0.25);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+}
+
+.travel-close-btn {
+  background: none;
+  border: none;
+  color: var(--gold);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.travel-panel-body {
+  padding: 12px;
+  overflow-y: auto;
+  text-align: center;
+}
+
+.travel-map-img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(232, 199, 123, 0.3);
+}
+
+.map-zoom-hint {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(253, 250, 243, 0.7);
+  margin: 5px 0 12px;
+}
+
+.contact-card {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(232, 199, 123, 0.25);
+}
+
+.contact-title {
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.contact-name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.contact-link {
+  display: block;
+  font-size: 0.76rem;
+  color: #fdfaf3;
+  text-decoration: none;
+  margin-top: 4px;
+}
+
+/* ===========================
+   LAST CARD: CINZEL + WARM THEME BLEND
+   =========================== */
+.swan-art {
+  /* Stronger warm champagne tone so the cool grey mist matches your maroon & gold deck */
+  filter: sepia(28%) saturate(118%) brightness(96%) contrast(106%);
+}
+
+/* Heirloom gold frame + subtle warm burgundy vignette around the edges */
+.last-frame::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 3px solid rgba(180, 140, 72, 0.55);
+  border-radius: 12px;
+  box-shadow: inset 0 0 48px rgba(79, 18, 29, 0.22);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.signoff-line {
+  font-family: var(--font-display); /* Cinzel */
+  font-style: normal;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5b3a2e;
+  margin-bottom: 8px;
+}
+
+.signoff-names {
+  font-family: var(--font-display); /* Cinzel */
+  font-size: 1.48rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #4f121d;
+  line-height: 1.3;
+  text-shadow: 0 1px 8px rgba(251, 246, 236, 0.8);
+}
+
+.top-btn {
+  font-family: var(--font-display); /* Cinzel */
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* ===========================
+   PEEKING TRAVEL & INFO TAB
+   =========================== */
+.travel-tab-btn {
+  /* Tucks slightly into the right edge so it peeks subtly; slides out on hover */
+  transform: translateX(0%);
+  transition: transform 0.25s ease, background 0.25s ease;
+  background: rgba(79, 18, 29, 0.82);
+  color: var(--gold);
+  border-color: rgba(232, 199, 123, 0.55);
+}
+
+.travel-drawer-wrap:hover .travel-tab-btn,
+.travel-drawer-wrap.open .travel-tab-btn {
+  transform: translateX(0);
 }
