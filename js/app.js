@@ -525,9 +525,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   const rsvpForm = document.getElementById('rsvp-form');
   const rsvpStatus = document.getElementById('rsvp-status');
   const rsvpSubmitBtn = document.getElementById('rsvp-submit-btn');
+  const selectAllBox = document.getElementById('rsvp-select-all');
+  const eventBoxes = Array.from(document.querySelectorAll('input[name="events"]'));
 
-  // Paste your Google Apps Script Web App URL here once deployed:
-  const RSVP_SCRIPT_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
+  // Paste your deployed Google Apps Script Web App URL (ends with /exec)
+  const RSVP_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz0_rHrqt-aq0c9-5a07W3x3VjszeMxvGrTHZflTHam6h5UYEvi3FzGAKxk2svOGgeD/exec';
 
   if (rsvpOpenBtn && rsvpModal) {
     rsvpOpenBtn.addEventListener('click', () => rsvpModal.classList.add('open'));
@@ -537,29 +539,50 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
+  // Sync "Select All" with individual event checkboxes
+  if (selectAllBox && eventBoxes.length) {
+    selectAllBox.addEventListener('change', () => {
+      eventBoxes.forEach((cb) => { cb.checked = selectAllBox.checked; });
+    });
+
+    eventBoxes.forEach((cb) => {
+      cb.addEventListener('change', () => {
+        selectAllBox.checked = eventBoxes.every((box) => box.checked);
+      });
+    });
+  }
+
   if (rsvpForm) {
     rsvpForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('rsvp-name').value.trim();
       const phone = document.getElementById('rsvp-phone').value.trim();
+      const selectedEvents = eventBoxes.filter((cb) => cb.checked).map((cb) => cb.value);
+
+      if (selectedEvents.length === 0) {
+        rsvpStatus.textContent = 'Please select at least one event.';
+        return;
+      }
+
+      const events = selectedEvents.join(', ');
 
       rsvpSubmitBtn.disabled = true;
       rsvpSubmitBtn.textContent = 'Sending...';
       rsvpStatus.textContent = '';
 
-      if (!RSVP_SCRIPT_URL || RSVP_SCRIPT_URL.includes('//https://script.google.com/macros/s/AKfycbz0_rHrqt-aq0c9-5a07W3x3VjszeMxvGrTHZflTHam6h5UYEvi3FzGAKxk2svOGgeD/exec')) {
-        rsvpStatus.textContent = '✅ Demo mode: Add your Google Apps Script URL to save live.';
+      if (!RSVP_SCRIPT_URL || RSVP_SCRIPT_URL.includes('PASTE_YOUR')) {
+        rsvpStatus.textContent = '⚠️ Paste your Apps Script /exec URL in js/app.js first.';
         rsvpSubmitBtn.disabled = false;
         rsvpSubmitBtn.textContent = 'Confirm Attendance';
         return;
       }
-//https://script.google.com/macros/s/AKfycbz0_rHrqt-aq0c9-5a07W3x3VjszeMxvGrTHZflTHam6h5UYEvi3FzGAKxk2svOGgeD/exec
+
       try {
         await fetch(RSVP_SCRIPT_URL, {
           method: 'POST',
-          mode: 'no-cors', // Required for Google Apps Script from GitHub Pages
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, phone })
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ name, phone, events })
         });
         rsvpStatus.textContent = '🎉 Thank you! Your RSVP is confirmed.';
         rsvpForm.reset();
