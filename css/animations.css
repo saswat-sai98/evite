@@ -1,0 +1,148 @@
+/* Scroll-Triggered Staggered Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-slide.in-view .reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card.in-view .reveal:nth-child(1) { transition-delay: 0.08s; }
+.card.in-view .reveal:nth-child(2) { transition-delay: 0.18s; }
+.card.in-view .reveal:nth-child(3) { transition-delay: 0.28s; }
+.card.in-view .reveal:nth-child(4) { transition-delay: 0.38s; }
+.card.in-view .reveal:nth-child(5) { transition-delay: 0.48s; }
+.card.in-view .reveal:nth-child(6) { transition-delay: 0.58s; }
+.card.in-view .reveal:nth-child(7) { transition-delay: 0.68s; }
+
+/* Banana Plant Pop-Up on Mangalkrutya */
+.banana-asset {
+  opacity: 0;
+  transform: translateY(45px) scale(0.86) rotate(-4deg);
+  transform-origin: bottom left;
+  transition: opacity 0.9s ease 0.25s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.card-slide.in-view .banana-asset {
+  opacity: 1;
+  transform: translateY(0) scale(1) rotate(0deg);
+  animation: gentleSway 5s ease-in-out 1.3s infinite;
+}
+
+/* Baraat Pop & Festive Glide */
+.baraat-asset {
+  opacity: 0;
+  transform: translate(-50%, 35px) scale(0.88);
+  transition: opacity 0.9s ease 0.25s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.card-slide.in-view .baraat-asset {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  animation: baraatGroove 3.2s ease-in-out 1.2s infinite;
+}
+
+/* Keyframes */
+@keyframes ganeshFadeIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+
+@keyframes sealFloat {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%      { transform: translateY(-6px) scale(1.03); }
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: rotate(45deg) translate(0, 0); }
+  50%      { transform: rotate(45deg) translate(4px, 4px); }
+}
+
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(2.5deg); }
+}
+
+@keyframes baraatGroove {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, -6px); }
+}
+
+@keyframes musicPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 199, 123, 0.45); }
+  50%      { box-shadow: 0 0 0 10px rgba(232, 199, 123, 0); }
+}
+
+/* ===========================
+   FLOATING SKY LANTERNS (RECEPTION)
+   =========================== */
+.lanterns-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lantern {
+  position: absolute;
+  bottom: -60px;
+  width: 24px;
+  height: 34px;
+  border-radius: 10px 10px 4px 4px;
+  background: radial-gradient(circle at 50% 68%, #fff6d1 0%, #ffad42 55%, #c95a14 100%);
+  box-shadow: 0 0 16px 4px rgba(255, 174, 66, 0.55), inset 0 -4px 8px rgba(255, 248, 210, 0.8);
+  opacity: 0;
+  animation: floatLantern linear infinite;
+}
+
+.lantern::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fffbe6;
+  box-shadow: 0 0 8px #ffda7b;
+}
+
+.lantern.l1 { left: 12%; transform: scale(0.75); animation-duration: 13s; animation-delay: 0s; }
+.lantern.l2 { left: 28%; transform: scale(1.05); animation-duration: 16s; animation-delay: 2.5s; }
+.lantern.l3 { left: 46%; transform: scale(0.65); animation-duration: 14s; animation-delay: 5s; }
+.lantern.l4 { left: 64%; transform: scale(0.95); animation-duration: 18s; animation-delay: 1s; }
+.lantern.l5 { left: 80%; transform: scale(0.7);  animation-duration: 15s; animation-delay: 4s; }
+.lantern.l6 { left: 36%; transform: scale(0.8);  animation-duration: 19s; animation-delay: 7.5s; }
+.lantern.l7 { left: 72%; transform: scale(0.6);  animation-duration: 12s; animation-delay: 6s; }
+
+@keyframes floatLantern {
+  0% {
+    bottom: -60px;
+    opacity: 0;
+    margin-left: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  50% {
+    margin-left: 18px;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    bottom: 108%;
+    opacity: 0;
+    margin-left: -14px;
+  }
+}
