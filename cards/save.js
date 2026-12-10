@@ -11,7 +11,6 @@ window.CARDS.save = `
     <p class="save-sub reveal">27 – 29 January 2027<br>Muniguda &amp; M.Rampur</p>
 
     <div class="calendar-actions reveal">
-      <!-- Single Calendar Button with Dropdown for Google & Apple -->
       <div class="cal-picker">
         <button id="cal-toggle-btn" class="cal-btn save-primary" type="button" aria-expanded="false">
           📅 Add to Calendar ▾
@@ -22,7 +21,6 @@ window.CARDS.save = `
         </div>
       </div>
 
-      <!-- RSVP Button -->
       <button id="rsvp-open-btn" class="cal-btn save-secondary" type="button">
         ✉️ RSVP Now
       </button>
@@ -34,11 +32,45 @@ window.CARDS.save = `
     <div class="rsvp-box">
       <button id="rsvp-close-btn" class="rsvp-close" type="button" aria-label="Close">✕</button>
       <h3 class="rsvp-heading">RSVP</h3>
-      <p class="rsvp-sub">Let us know you’ll be celebrating with us!</p>
+      <p class="rsvp-sub">Let us know which events you’ll join!</p>
 
       <form id="rsvp-form" class="rsvp-form">
         <input type="text" id="rsvp-name" name="name" placeholder="Your Full Name" required />
         <input type="tel" id="rsvp-phone" name="phone" placeholder="Phone Number (10 digits)" pattern="[0-9+\\-\\s]{10,15}" required />
+
+        <div class="rsvp-events-group">
+          <div class="rsvp-events-header">
+            <span>Select Events</span>
+            <label class="select-all-label">
+              <input type="checkbox" id="rsvp-select-all" />
+              <span>Select All</span>
+            </label>
+          </div>
+
+          <div class="rsvp-checklist">
+            <label class="event-check">
+              <input type="checkbox" name="events" value="MangalKrutya" />
+              <span>MangalKrutya</span>
+            </label>
+            <label class="event-check">
+              <input type="checkbox" name="events" value="Haldi - Mehendi" />
+              <span>Haldi - Mehendi</span>
+            </label>
+            <label class="event-check">
+              <input type="checkbox" name="events" value="Baraat" />
+              <span>Baraat</span>
+            </label>
+            <label class="event-check">
+              <input type="checkbox" name="events" value="Shaadi" />
+              <span>Shaadi</span>
+            </label>
+            <label class="event-check">
+              <input type="checkbox" name="events" value="Reception" />
+              <span>Reception</span>
+            </label>
+          </div>
+        </div>
+
         <button type="submit" id="rsvp-submit-btn" class="cal-btn save-primary">Confirm Attendance</button>
         <p id="rsvp-status" class="rsvp-status"></p>
       </form>
