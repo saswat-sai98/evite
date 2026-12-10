@@ -16,8 +16,8 @@ window.CARDS.haldi = `
     <div class="event-meta dark reveal">
       <p class="meta-date">Wednesday, 27 January 2027</p>
       <p class="meta-time">11:30 AM onwards <em>(Tentative)</em></p>
-      <p class="meta-loc">Muniguda, Odisha</p>
-      <p class="meta-venue">[Venue Name Placeholder]</p>
+      <p class="meta-loc">Muniguda</p>
+      <p class="meta-venue">Rayagada, India</p>
     </div>
 
     <div class="dress-code-box reveal">
@@ -42,7 +42,7 @@ window.CARDS.haldi = `
       </div>
     </div>
 
-    <a href="https://maps.google.com/?q=Muniguda,Odisha" target="_blank" rel="noopener" class="map-pill dark reveal">
+    <a href="https://maps.app.goo.gl/m3d9HSi5q1xvJTaM6" target="_blank" rel="noopener" class="map-pill dark reveal">
       📍 View Location
     </a>
   </div>
