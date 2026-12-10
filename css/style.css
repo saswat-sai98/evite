@@ -1264,3 +1264,68 @@ body.locked .card-deck { overflow-y: hidden; }
   color: #4f121d;
   font-weight: 500;
 }
+
+/* ===========================
+   RSVP EVENTS CHECKLIST
+   =========================== */
+.rsvp-box {
+  max-height: 88vh;
+  overflow-y: auto;
+}
+
+.rsvp-events-group {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(107, 22, 37, 0.05);
+  border: 1px solid rgba(107, 22, 37, 0.22);
+}
+
+.rsvp-events-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #4f121d;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(107, 22, 37, 0.15);
+}
+
+.select-all-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #6b1625;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.rsvp-checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 10px;
+}
+
+.event-check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: #2c1a12;
+  cursor: pointer;
+}
+
+.event-check input,
+.select-all-label input {
+  width: auto;
+  margin: 0;
+  accent-color: #6b1625;
+  cursor: pointer;
+}
