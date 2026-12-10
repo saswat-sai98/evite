@@ -1019,10 +1019,17 @@ body.locked .card-deck { overflow-y: hidden; }
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'DontClickMe';
+  src: url('../assets/fonts/DontClickMe.ttf') format('truetype');
+  font-display: swap;
+}
+
+
 
 /* Handwritten Brightwall / Great Vibes for Names & Date Inside Heart */
 .scratch-names {
-  font-family: 'Brightwall', 'Great Vibes', cursive;
+  font-family: 'Priestacy', 'Great Vibes', cursive;
   font-size: 2.35rem;
   font-weight: 400;
   color: var(--gold);
@@ -1033,17 +1040,19 @@ body.locked .card-deck { overflow-y: hidden; }
 
 .reveal-main {
   font-family: 'Priestacy', 'Great Vibes', cursive;
-  font-size: 1.95rem;
+  font-size: 1.99rem;
   font-weight: 400;
   line-height: 1.25;
   color: var(--ivory);
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-/* Beth Ellen for "Scratch to reveal" & "Date Revealed!" */
+
+
+/* DontClickMe for "Scratch to reveal" & "Date Revealed!" */
 .scratch-hint {
-  font-family: 'Priestacy', cursive;
-  font-size: 0.95rem;
+  font-family: 'DontClickMe', cursive;
+  font-size: 1.25rem;
   letter-spacing: 0.04em;
   text-transform: none;
   color: var(--gold);
