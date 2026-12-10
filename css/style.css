@@ -1339,3 +1339,45 @@ body.locked .card-deck { overflow-y: hidden; }
   accent-color: #6b1625;
   cursor: pointer;
 }
+
+
+/* Reception: Crisp moonlight white + dark midnight pill so it clears the gold stars */
+.reception-layout .event-tag {
+  color: #ffffff;
+  background: rgba(5, 8, 22, 0.65);
+  border: 1px solid rgba(232, 199, 123, 0.4);
+  padding: 5px 14px;
+  border-radius: 999px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Countdown: Warm ivory inside a dark frosted pill matching your countdown glass box */
+.countdown-layout .event-tag {
+  color: #3b1d12;
+  /*background: rgba(24, 14, 8, 0.65);
+  border: 1px solid rgba(232, 199, 123, 0.45);
+  padding: 5px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);*/
+}
+
+/* ===========================
+   OPTION B: EMBOSSED CENTER GHOST WATERMARK
+   =========================== */
+.card-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/images/mg.png') center / 58% no-repeat;
+  opacity: 0.18;                /* Adjust between 0.05 (very faint) and 0.14 */
+  mix-blend-mode: soft-light;   /* Blends into both dark & light cards */
+  z-index: 1;                   /* Sits behind text (z-index: 4) */
+  pointer-events: none;         /* Never blocks taps or scrolling */
+}
+
+/* Hide watermark on Scratch, Reception, and Last cards */
+.scratch-frame::after,
+.reception-frame::after,
+[data-card="last"] .card-frame::after {
+  display: none;
+}
