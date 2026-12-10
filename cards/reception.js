@@ -25,11 +25,11 @@ window.CARDS.reception = `
     <div class="event-meta light reveal">
       <p class="meta-date">Friday, 29 January 2027</p>
       <p class="meta-time">7:30 PM onwards</p>
-      <p class="meta-loc">Muniguda, Odisha</p>
-      <p class="meta-venue">[Venue Name Placeholder]</p>
+      <p class="meta-loc">Muniguda, Rayagada, India</p>
+      <p class="meta-venue">Community Hall, Muniguda</p>
     </div>
 
-    <a href="https://maps.google.com/?q=Muniguda,Odisha" target="_blank" rel="noopener" class="map-pill light reveal">
+    <a href="https://maps.app.goo.gl/xHLAjhBDdRVKNSfk6" target="_blank" rel="noopener" class="map-pill light reveal">
       📍 View Location
     </a>
   </div>
