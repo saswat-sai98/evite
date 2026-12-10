@@ -10,7 +10,7 @@ window.CARDS.polaroids = `
     <div class="polaroid-stack reveal" id="polaroid-stack">
       <figure class="polaroid">
         <div class="polaroid-photo placeholder-1">
-          <img src="assets/images/couple/photo1.jpg" alt="Sai Saswat and Sharmistha" onerror="this.style.display='none'" />
+          <img src="assets/images/couple/photo1.jpeg" alt="Sai Saswat and Sharmistha" onerror="this.style.display='none'" />
           <span class="placeholder-label">Couple Photo 1</span>
         </div>
         <figcaption>Where it all began ✨</figcaption>
@@ -18,7 +18,7 @@ window.CARDS.polaroids = `
 
       <figure class="polaroid">
         <div class="polaroid-photo placeholder-2">
-          <img src="assets/images/couple/photo2.jpg" alt="Sai Saswat and Sharmistha" onerror="this.style.display='none'" />
+          <img src="assets/images/couple/photo2.jpeg" alt="Sai Saswat and Sharmistha" onerror="this.style.display='none'" />
           <span class="placeholder-label">Couple Photo 2</span>
         </div>
         <figcaption>Our favorite laughs 💛</figcaption>
@@ -26,11 +26,20 @@ window.CARDS.polaroids = `
 
       <figure class="polaroid">
         <div class="polaroid-photo placeholder-3">
-          <img src="assets/images/couple/photo3.jpg" alt="Sai Saswat and Sharmistha" onerror="this.style.display='none'" />
+          <img src="assets/images/couple/photo3.jpeg" alt="Sai Saswat and Sharmistha" onerror="this.style.display='none'" />
           <span class="placeholder-label">Couple Photo 3</span>
         </div>
         <figcaption>Counting down to forever 💍</figcaption>
       </figure>
+
+      <figure class="polaroid">
+        <div class="polaroid-photo placeholder-4">
+          <img src="assets/images/couple/photo4.jpeg" alt="Sai Saswat and Sharmistha" onerror="this.style.display='none'" />
+          <span class="placeholder-label">Couple Photo 4</span>
+        </div>
+        <figcaption>You deserve all the flowers 🌹</figcaption>
+      </figure>
+
     </div>
   </div>
 </div>
