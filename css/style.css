@@ -1627,6 +1627,16 @@ body.locked .card-deck { overflow-y: hidden; }
   font-weight: 600;
   letter-spacing: 0.12em;
 }
+.signoff-names {
+  font-family: 'Italiana', serif;
+  font-size: 1.85rem; /* Slightly larger since Italiana has delicate, high-contrast strokes */
+  font-weight: 400;   /* Italiana is a single-weight (400) display font */
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4f121d;
+  line-height: 1.25;
+  text-shadow: 0 1px 8px rgba(251, 246, 236, 0.85);
+}
 
 /* ===========================
    PEEKING TRAVEL & INFO TAB
