@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   /* 0. GUEST GROUP ROUTING (?g=ff | ?g=of | ?g=all) */
   const GUEST_GROUPS = {
     ff: { // Family Friends
-      hideCards: ['mangalkrutya', 'haldi', 'polaroid', 'countdown'],
+      hideCards: ['mangalkrutya', 'haldi', 'polaroids', 'countdown'],
       saveSub: '28 – 29 January 2027<br>M.Rampur &amp; Muniguda',
       showChecklist: false,
       defaultEvent: 'Reception',
