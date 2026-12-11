@@ -20,6 +20,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       saveSub: '28 – 29 January 2027<br>M.Rampur &amp; Muniguda',
       showChecklist: false,
       defaultEvent: 'Reception',
+      contact: {
+        name: 'Rajendra Kumar Sahu',
+        phone: '+91 70084 48502',
+        email: '' // Optional: add email or leave empty to hide
+      },
       gcalDates: '20270128/20270130',
       gcalDetails:
         'Jan 28 (6:00 PM): Baraat & Shaadi (M.Rampur)\n' +
@@ -27,7 +32,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       gcalLocation: 'M.Rampur & Muniguda, Odisha'
     },
     of: { // Office Colleagues & Friends
-      hideCards: ['mangalkrutya', 'haldi'],
+      hideCards: ['mangalkrutya', 'haldi', 'polaroids'],
       saveSub: '28 – 29 January 2027<br>M.Rampur &amp; Muniguda',
       showChecklist: false,
       defaultEvent: 'Reception',
@@ -81,6 +86,21 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const rsvpSub = document.querySelector('.rsvp-sub');
     if (rsvpSub) rsvpSub.textContent = 'Let us know you’ll be celebrating with us!';
+  }
+
+  // Override Travel & Contact info if the active group has a custom contact (e.g., ?g=ff)
+  if (activeGroup.contact) {
+    const contactCard = document.querySelector('.contact-card');
+    if (contactCard) {
+      const { name, phone, email } = activeGroup.contact;
+      const telHref = phone.replace(/\s+/g, '');
+      contactCard.innerHTML = `
+        <p class="contact-title">Need help with travel or stay?</p>
+        <p class="contact-name">${name}</p>
+        <a href="tel:${telHref}" class="contact-link">📞 ${phone}</a>
+        ${email ? `<a href="mailto:${email}" class="contact-link">✉️ ${email}</a>` : ''}
+      `;
+    }
   }
 
   /* 2. GANESH -> DOOR */
