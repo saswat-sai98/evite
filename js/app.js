@@ -13,6 +13,56 @@ document.addEventListener('DOMContentLoaded', async () => {
   let isMusicPlaying = false;
   let doorOpened = false;
 
+  /* 0. GUEST GROUP ROUTING (?g=ff | ?g=of | ?g=all) */
+  const GUEST_GROUPS = {
+    ff: { // Family Friends
+      hideCards: ['mangalkrutya', 'haldi', 'polaroid', 'countdown'],
+      saveSub: '28 – 29 January 2027<br>M.Rampur &amp; Muniguda',
+      showChecklist: false,
+      defaultEvent: 'Reception',
+      gcalDates: '20270128/20270130',
+      gcalDetails:
+        'Jan 28 (6:00 PM): Baraat & Shaadi (M.Rampur)\n' +
+        'Jan 29 (7:30 PM): Reception (Muniguda)',
+      gcalLocation: 'M.Rampur & Muniguda, Odisha'
+    },
+    of: { // Office Colleagues & Friends
+      hideCards: ['mangalkrutya', 'haldi'],
+      saveSub: '28 – 29 January 2027<br>M.Rampur &amp; Muniguda',
+      showChecklist: false,
+      defaultEvent: 'Reception',
+      gcalDates: '20270128/20270130',
+      gcalDetails:
+        'Jan 28 (6:00 PM): Baraat & Shaadi (M.Rampur)\n' +
+        'Jan 29 (7:30 PM): Reception (Muniguda)',
+      gcalLocation: 'M.Rampur & Muniguda, Odisha'
+    },
+    all: { // Close Friends (All Cards)
+      hideCards: [],
+      saveSub: '27 – 29 January 2027<br>Muniguda &amp; M.Rampur',
+      showChecklist: true,
+      defaultEvent: '',
+      gcalDates: '20270127/20270130',
+      gcalDetails:
+        'Jan 27: Mangalkrutya & Haldi/Mehendi (Muniguda)\n' +
+        'Jan 28 (6:00 PM): Baraat & Shaadi (M.Rampur)\n' +
+        'Jan 29 (7:30 PM): Reception (Muniguda)',
+      gcalLocation: 'Muniguda & M.Rampur, Odisha'
+    }
+  };
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const groupKey = urlParams.get('g');
+  // Base URL defaults to 'all' (change to 'ff' or 'of' if you want the bare link restricted)
+  const activeGroup = GUEST_GROUPS[groupKey] || GUEST_GROUPS.all;
+
+  // Remove uninvited card sections before loading
+  document.querySelectorAll('.card-slide').forEach((section) => {
+    if (activeGroup.hideCards.includes(section.dataset.card)) {
+      section.remove();
+    }
+  });
+
   /* 1. LOAD MODULAR CARDS (Works via file:// and GitHub Pages) */
   cards.forEach((section) => {
     const key = section.dataset.card;
@@ -20,6 +70,18 @@ document.addEventListener('DOMContentLoaded', async () => {
       section.innerHTML = window.CARDS[key];
     }
   });
+
+  /* 1B. SYNC SAVE CARD & RSVP UI TO ACTIVE GROUP */
+  const saveSubEl = document.querySelector('.save-sub');
+  if (saveSubEl) saveSubEl.innerHTML = activeGroup.saveSub;
+
+  if (!activeGroup.showChecklist) {
+    const eventsGroup = document.querySelector('.rsvp-events-group');
+    if (eventsGroup) eventsGroup.remove();
+
+    const rsvpSub = document.querySelector('.rsvp-sub');
+    if (rsvpSub) rsvpSub.textContent = 'Let us know you’ll be celebrating with us!';
+  }
 
   /* 2. GANESH -> DOOR */
   ganeshIntro.addEventListener('click', () => {
@@ -558,14 +620,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       e.preventDefault();
       const name = document.getElementById('rsvp-name').value.trim();
       const phone = document.getElementById('rsvp-phone').value.trim();
-      const selectedEvents = eventBoxes.filter((cb) => cb.checked).map((cb) => cb.value);
 
-      if (selectedEvents.length === 0) {
-        rsvpStatus.textContent = 'Please select at least one event.';
-        return;
+      // Default to 'Reception' for ff/of; require checklist selection for 'all'
+      let events = activeGroup.defaultEvent;
+      if (activeGroup.showChecklist) {
+        const selectedEvents = eventBoxes.filter((cb) => cb.checked).map((cb) => cb.value);
+        if (selectedEvents.length === 0) {
+          rsvpStatus.textContent = 'Please select at least one event.';
+          return;
+        }
+        events = selectedEvents.join(', ');
       }
-
-      const events = selectedEvents.join(', ');
 
       rsvpSubmitBtn.disabled = true;
       rsvpSubmitBtn.textContent = 'Sending...';
