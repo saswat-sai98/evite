@@ -26,8 +26,8 @@ window.CARDS.last = `
         <div class="contact-card">
           <p class="contact-title">Need help with travel?</p>
           <p class="contact-name">Sai Saswat Sahu</p>
-          <a href="tel:+91XXXXXXXXXX" class="contact-link">📞 +91 82492 30180</a>
-          <a href="mailto:your-email@example.com" class="contact-link">✉️ saswat.sai14@gmail.com</a>
+          <a href="tel:+918249230180" class="contact-link">📞 +91 82492 30180</a>
+          <a href="mailto:saswat.sai14@gmail.com" class="contact-link">✉️ saswat.sai14@gmail.com</a>
         </div>
       </div>
     </div>
