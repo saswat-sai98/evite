@@ -36,7 +36,7 @@ window.CARDS.last = `
   <!-- Top Sign-Off Text & Bottom Replay Button -->
   <div class="card-content last-layout">
     <div class="last-signoff reveal">
-      <p class="signoff-line">With Love & Gratitude,</p>
+      <p class="signoff-line">With Love and Gratitude,</p>
       <h2 class="signoff-names">Sai Saswat &amp; Sharmistha</h2>
     </div>
 
